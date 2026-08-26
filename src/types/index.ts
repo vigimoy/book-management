@@ -10,4 +10,20 @@
  * bukan setelah error di hadapan pengguna.
  * ========================================================================== */
 
-// Tulis definisi tipe Book kamu di bawah ini:
+export type Book = {
+  title: string; // judul buku — selalu teks
+  author: string; // nama penulis — selalu teks
+  publicationYear: number; // tahun terbit — ANGKA, bukan teks
+};
+
+/*
+ * Kenapa publicationYear bertipe number, bukan string?
+ *
+ * Tahun adalah kuantitas numerik. Dengan number kita bisa:
+ *   - membandingkan    → book.publicationYear > 2000
+ *   - mengurutkan      → books.sort((a, b) => a.publicationYear - b.publicationYear)
+ *   - menghitung selisih → new Date().getFullYear() - book.publicationYear
+ *
+ * Kalau disimpan string, kita harus parseInt() setiap kali mau operasi numerik.
+ * Tipe data harus mencerminkan SIFAT nilainya, bukan tampilannya di layar.
+ */
