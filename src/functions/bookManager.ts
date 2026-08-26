@@ -13,7 +13,8 @@
  * - Array `books` ada di `../data/books`
  * ========================================================================== */
 
-// Tulis import kamu di bawah ini:
+import { Book } from '../types';
+import { books } from '../data/books';
 
 
 /* ----------------------------------------------------------------------------
@@ -23,7 +24,16 @@
  * Menambahkan satu buku baru ke dalam koleksi.
  * -------------------------------------------------------------------------- */
 
-// Tulis fungsi addBook di bawah ini:
+/**
+ * Menambahkan satu buku ke array `books` dan menampilkan konfirmasi.
+ *
+ * @param book — objek bertipe Book yang akan ditambahkan
+ * @returns void — fungsi ini tidak mengembalikan apa-apa
+ */
+export function addBook(book: Book): void {
+  books.push(book);
+  console.log(`Buku "${book.title}" berhasil ditambahkan.`);
+}
 
 
 /* ----------------------------------------------------------------------------
@@ -38,7 +48,26 @@
  *   2. The Pragmatic Programmer - Andrew Hunt (1999)
  * -------------------------------------------------------------------------- */
 
-// Tulis fungsi listBooks di bawah ini:
+/**
+ * Menampilkan semua buku dalam format yang mudah dibaca.
+ * Jika daftar kosong, tampilkan pesan yang jelas — bukan output kosong.
+ *
+ * @returns void
+ */
+export function listBooks(): void {
+  // Edge case: daftar masih kosong.
+  // Jangan biarkan output kosong — kasih pesan yang informatif.
+  if (books.length === 0) {
+    console.log('Belum ada buku dalam koleksi.');
+    return;
+  }
+
+  console.log('Daftar Buku:');
+  books.forEach((book, index) => {
+    // index mulai dari 0, tapi tampilan mulai dari 1
+    console.log(`${index + 1}. ${book.title} - ${book.author} (${book.publicationYear})`);
+  });
+}
 
 
 /* ----------------------------------------------------------------------------
@@ -54,7 +83,42 @@
  *   searchBook()        -> (menampilkan seluruh daftar buku)
  * -------------------------------------------------------------------------- */
 
-// Tulis fungsi searchBook di bawah ini:
+/**
+ * Mencari buku berdasarkan judul (case-insensitive, pencarian parsial).
+ *
+ * Tiga kasus yang ditangani:
+ * 1. title diberikan dan ketemu    → tampilkan buku yang cocok
+ * 2. title diberikan tapi tidak ada → tampilkan pesan tidak ditemukan
+ * 3. title tidak diberikan          → tampilkan seluruh daftar (panggil listBooks)
+ *
+ * @param title — kata kunci pencarian (opsional, pakai ?)
+ * @returns void
+ */
+export function searchBook(title?: string): void {
+  // Kasus 3: parameter tidak diberikan (title === undefined).
+  // Tampilkan seluruh daftar buku.
+  if (title === undefined) {
+    listBooks();
+    return;
+  }
+
+  // Filter buku yang judulnya mengandung keyword (case-insensitive).
+  // toLowerCase() di kedua sisi supaya "clean" cocok dengan "Clean Code".
+  const results = books.filter(book =>
+    book.title.toLowerCase().includes(title.toLowerCase())
+  );
+
+  // Kasus 2: ada keyword tapi tidak ada yang cocok.
+  if (results.length === 0) {
+    console.log(`Buku dengan judul "${title}" tidak ditemukan.`);
+    return;
+  }
+
+  // Kasus 1: ada keyword dan ketemu — tampilkan setiap hasil.
+  results.forEach(book => {
+    console.log(`Hasil pencarian "${title}": ${book.title} - ${book.author} (${book.publicationYear})`);
+  });
+}
 
 
 /* ----------------------------------------------------------------------------
